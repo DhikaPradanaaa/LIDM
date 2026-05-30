@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>INA-C — Kenali Perasaanmu | Interactive Narrative for Deaf Teens</title>
+  <meta name="description"
+    content="INA-C adalah aplikasi cerita interaktif untuk remaja tunarungu. Jelajahi emosi, buat pilihan, dan temukan makna dalam setiap perjalanan cerita.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- ===== LANDING PAGE ===== -->
+  <div id="landing-page" class="page active">
+
+    <!-- Floating particles -->
+    <div class="particles-container" id="particles"></div>
+
+    <!-- NAV -->
+    <nav class="nav-bar" role="navigation" aria-label="Navigasi utama">
+      <div class="nav-logo">
+        <span class="logo-icon">🌟</span>
+        <span class="logo-text">INA-C</span>
+      </div>
+      <div class="nav-links">
+        <a href="#scenarios-section" class="nav-link" id="nav-scenarios">Skenario</a>
+        <a href="#about-section" class="nav-link" id="nav-about">Tentang</a>
+        <a href="#" class="nav-link nav-teacher" id="nav-teacher">Guru →</a>
+      </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero-section" id="hero">
+      <div class="hero-bg">
+        <img src="assets/img/hero_landing.png" alt="" class="hero-bg-img" aria-hidden="true">
+        <div class="hero-bg-overlay"></div>
+      </div>
+
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          Cerita Interaktif untuk Remaja Tunarungu
+        </div>
+        <h1 class="hero-title">Kenali<br><span class="hero-title-accent">Perasaanmu</span></h1>
+        <p class="hero-subtitle">Sebuah perjalanan cerita interaktif yang membantumu memahami emosi — tanpa menghakimi,
+          tanpa tekanan. Setiap pilihan adalah bagian dari ceritamu.</p>
+        <div class="hero-ctas">
+          <button class="btn-primary" id="start-game-btn" onclick="showScreen('character-creation')">
+            <span class="btn-icon">▶</span>
+            Mulai Petualangan
+          </button>
+          <button class="btn-secondary" id="learn-more-btn" onclick="scrollToSection('how-to-play')">
+            Cara Bermain
+          </button>
+        </div>
+        <div class="hero-meta">
+          <span class="meta-item">🤟 BISINDO</span>
+          <span class="meta-sep">·</span>
+          <span class="meta-item">🎭 3 Skenario</span>
+          <span class="meta-sep">·</span>
+          <span class="meta-item">♿ Aksesibel</span>
+        </div>
+      </div>
+
+      <!-- Floating character preview -->
+      <div class="hero-character-preview" aria-hidden="true">
+        <img src="assets/img/mc_girl_happy.png" alt="" class="hero-char-img">
+        <div class="char-glow"></div>
+      </div>
+    </section>
+
+    <!-- HOW TO PLAY SECTION -->
+    <section class="how-to-play-section" id="how-to-play">
+      <div class="section-container">
+        <div class="section-header">
+          <span class="section-tag">Cara Bermain</span>
+          <h2 class="section-title">Tiga Langkah Sederhana</h2>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card" style="--step-color: #6C63FF;">
+            <div class="step-icon-wrap">
+              <span class="step-emoji">📖</span>
+            </div>
+            <div class="step-num">01</div>
+            <h3 class="step-title">Baca Cerita</h3>
+            <p class="step-desc">Ikuti cerita bergambar yang terasa nyata — setting sekolah Indonesia, karakter yang
+              relatable dan dekat dengan kehidupan sehari-harimu.</p>
+          </div>
+          <div class="step-card" style="--step-color: #FFD93D;">
+            <div class="step-icon-wrap">
+              <span class="step-emoji">✋</span>
+            </div>
+            <div class="step-num">02</div>
+            <h3 class="step-title">Pilih Responmu</h3>
+            <p class="step-desc">Pilih tindakan yang paling kamu rasakan — tidak ada jawaban salah, setiap pilihan
+              membuka jalan cerita yang berbeda dan unik.</p>
+          </div>
+          <div class="step-card" style="--step-color: #55EFC4;">
+            <div class="step-icon-wrap">
+              <span class="step-emoji">💡</span>
+            </div>
+            <div class="step-num">03</div>
+            <h3 class="step-title">Temukan Makna</h3>
+            <p class="step-desc">Di akhir cerita, refleksikan emosimu dan dapatkan insight tentang perasaanmu — beserta
+              tips kecil untuk kehidupan nyata.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENARIOS SECTION -->
+    <section class="scenarios-section" id="scenarios-section">
+      <div class="section-container">
+        <div class="section-header">
+          <span class="section-tag">Pilih Cerita</span>
+          <h2 class="section-title">Skenario Tersedia</h2>
+          <p class="section-desc">Setiap cerita adalah perjalanan emosi yang berbeda — dengan banyak pilihan dan ending
+            yang bervariasi</p>
+        </div>
+        <div class="scenarios-grid">
+
+          <!-- SKENARIO 1: KANTIN (selalu bisa diakses) -->
+          <div class="scenario-card" id="scenario-card-1" onclick="startScenario('kantin')">
+            <div class="scenario-img-wrap">
+              <img src="assets/img/bg_kantin_siang.png" alt="Suasana kantin sekolah" class="scenario-img">
+              <div class="scenario-overlay">
+                <span class="play-icon">▶</span>
+              </div>
+            </div>
+            <div class="scenario-info">
+              <div class="scenario-tags">
+                <span class="emotion-tag" style="--ec: #FDCB6E;">😕 Keterasingan</span>
+                <span class="emotion-tag" style="--ec: #55EFC4;">✨ Keberanian</span>
+              </div>
+              <h3 class="scenario-title">Jam Istirahat di Kantin</h3>
+              <p class="scenario-desc">Teman-teman asyik ngobrol, tapi kamu merasa tidak termasuk. Apa yang akan kamu
+                lakukan ketika tembok kaca itu hadir di antara kalian?</p>
+              <div class="scenario-meta">
+                <span>⏱ 10–12 menit</span>
+                <span>⭐ Pemula</span>
+                <span class="scenario-branches">🌿 3 Cabang Cerita</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- SKENARIO 2: KORIDOR -->
+          <div class="scenario-card scenario-locked" id="scenario-card-2">
+            <div class="scenario-img-wrap">
+              <img src="assets/img/bg_koridor_pagi.png" alt="Koridor sekolah pagi hari" class="scenario-img">
+              <div class="scenario-overlay" id="lock-overlay-2">
+                <span class="lock-icon">🔒</span>
+                <span class="lock-text">Selesaikan Skenario 1</span>
+              </div>
+            </div>
+            <div class="scenario-info">
+              <div class="scenario-tags">
+                <span class="emotion-tag" style="--ec: #FF6B6B;">😠 Amarah</span>
+                <span class="emotion-tag" style="--ec: #74B9FF;">🤝 Rekonsiliasi</span>
+              </div>
+              <h3 class="scenario-title">Pertengkaran dengan Sahabat</h3>
+              <p class="scenario-desc">Dika tidak menyampaikan pesan penting. Dadamu terasa panas. Bagaimana kamu
+                merespons sahabat yang telah mengecewakanmu?</p>
+              <div class="scenario-meta">
+                <span>⏱ 12–15 menit</span>
+                <span>⭐⭐ Menengah</span>
+                <span class="scenario-branches">🌿 4 Cabang Cerita</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- SKENARIO 3: PRESENTASI -->
+          <div class="scenario-card scenario-locked" id="scenario-card-3">
+            <div class="scenario-img-wrap">
+              <img src="assets/img/bg_sunset_school.png" alt="Ruang kelas saat presentasi" class="scenario-img">
+              <div class="scenario-overlay locked-overlay" id="lock-overlay-3">
+                <span class="lock-icon">🔒</span>
+                <span class="lock-text">Selesaikan Skenario 1 atau 2</span>
+              </div>
+            </div>
+            <div class="scenario-info">
+              <div class="scenario-tags">
+                <span class="emotion-tag" style="--ec: #A29BFE;">😨 Kecemasan</span>
+                <span class="emotion-tag" style="--ec: #FFD93D;">🌟 Kebanggaan</span>
+              </div>
+              <h3 class="scenario-title">Presentasi di Depan Kelas</h3>
+              <p class="scenario-desc">Momen yang sudah kamu takutkan tiba. Jantungmu berdebar, kakimu membeku. Dua
+                puluh pasang mata menatapmu menunggu...</p>
+              <div class="scenario-meta">
+                <span>⏱ 10–14 menit</span>
+                <span>⭐⭐ Menengah</span>
+                <span class="scenario-branches">🌿 4 Cabang Cerita</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- EMOTION GUIDE SECTION (BARU) -->
+    <section class="emotion-guide-section" id="emotion-guide">
+      <div class="section-container">
+        <div class="section-header">
+          <span class="section-tag">Panduan Emosi</span>
+          <h2 class="section-title">7 Respons Emosi yang Akan Kamu Temukan</h2>
+          <p class="section-desc">Setiap pilihan mencerminkan cara unikmu merespons situasi</p>
+        </div>
+        <div class="emotion-chips-grid">
+          <div class="emotion-chip" style="--chip-color: #74B9FF;">
+            <span class="chip-emoji">🌧️</span>
+            <span class="chip-name">Menarik Diri</span>
+          </div>
+          <div class="emotion-chip" style="--chip-color: #55EFC4;">
+            <span class="chip-emoji">✨</span>
+            <span class="chip-name">Proaktif</span>
+          </div>
+          <div class="emotion-chip" style="--chip-color: #FDCB6E;">
+            <span class="chip-emoji">🔍</span>
+            <span class="chip-name">Observasi</span>
+          </div>
+          <div class="emotion-chip" style="--chip-color: #FD79A8;">
+            <span class="chip-emoji">💕</span>
+            <span class="chip-name">Empati</span>
+          </div>
+          <div class="emotion-chip" style="--chip-color: #6C63FF;">
+            <span class="chip-emoji">💬</span>
+            <span class="chip-name">Asertif</span>
+          </div>
+          <div class="emotion-chip" style="--chip-color: #55EFC4;">
+            <span class="chip-emoji">🌿</span>
+            <span class="chip-name">Regulasi Diri</span>
+          </div>
+          <div class="emotion-chip" style="--chip-color: #FF6B6B;">
+            <span class="chip-emoji">⚡</span>
+            <span class="chip-name">Reaktif</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT / FOR TEACHERS SECTION -->
+    <section class="about-section" id="about-section">
+      <div class="section-container">
+        <div class="about-grid">
+          <div class="about-content">
+            <span class="section-tag">Untuk Guru</span>
+            <h2 class="section-title">Pantau Perkembangan Siswa</h2>
+            <p class="about-desc">Dashboard guru memberikan gambaran mendalam tentang pola emosi dan perkembangan sosial
+              siswa — secara anonim dan etis.</p>
+            <ul class="about-features">
+              <li class="feature-item">
+                <span class="feature-icon">📊</span>
+                <span>Heatmap emosi kelas secara real-time</span>
+              </li>
+              <li class="feature-item">
+                <span class="feature-icon">📅</span>
+                <span>Timeline aktivitas 30/60/90 hari</span>
+              </li>
+              <li class="feature-item">
+                <span class="feature-icon">🔒</span>
+                <span>Data anonim — privasi siswa terjaga</span>
+              </li>
+              <li class="feature-item">
+                <span class="feature-icon">📄</span>
+                <span>Laporan PDF bulanan otomatis</span>
+              </li>
+            </ul>
+            <button class="btn-primary" id="teacher-dashboard-btn" onclick="showScreen('teacher-dashboard')">
+              Akses Dashboard Guru →
+            </button>
+          </div>
+          <div class="about-visual">
+            <div class="dashboard-preview">
+              <div class="preview-header">
+                <span class="preview-dot red"></span>
+                <span class="preview-dot yellow"></span>
+                <span class="preview-dot green"></span>
+                <span class="preview-title">Dashboard Guru INA-C</span>
+              </div>
+              <div class="preview-stats">
+                <div class="stat-box">
+                  <div class="stat-num">28</div>
+                  <div class="stat-label">Siswa Aktif</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-num">142</div>
+                  <div class="stat-label">Skenario Selesai</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-num">34%</div>
+                  <div class="stat-label">Emosi Positif</div>
+                </div>
+              </div>
+              <div class="preview-chart">
+                <div class="chart-bar" style="--h: 60%; --c: #6C63FF;"><span>😕</span></div>
+                <div class="chart-bar" style="--h: 80%; --c: #55EFC4;"><span>😊</span></div>
+                <div class="chart-bar" style="--h: 45%; --c: #FF6B6B;"><span>😠</span></div>
+                <div class="chart-bar" style="--h: 70%; --c: #FFD93D;"><span>😄</span></div>
+                <div class="chart-bar" style="--h: 55%; --c: #74B9FF;"><span>😢</span></div>
+                <div class="chart-bar" style="--h: 90%; --c: #FD79A8;"><span>😲</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer" role="contentinfo">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <span class="logo-icon">🌟</span>
+          <span class="logo-text">INA-C</span>
+          <p class="footer-tagline">Interactive Narrative Application — Core</p>
+        </div>
+        <div class="footer-links">
+          <span class="footer-link">Aksesibilitas</span>
+          <span class="footer-link">Panduan Guru</span>
+          <span class="footer-link">BISINDO</span>
+          <span class="footer-link">Kontak</span>
+        </div>
+        <p class="footer-credit">INA-C Visual Novel · Blueprint v2.1.0 · LIDM ITDP</p>
+      </div>
+    </footer>
+
+  </div><!-- /landing-page -->
+
+
+  <!-- ===== CHARACTER CREATION SCREEN ===== -->
+  <div id="character-creation" class="page">
+    <div class="creation-bg"></div>
+    <div class="creation-container">
+      <button class="back-btn" onclick="showScreen('landing-page')" aria-label="Kembali ke halaman utama">←
+        Kembali</button>
+
+      <div class="creation-steps-indicator">
+        <span class="step-dot active" id="step-dot-1"></span>
+        <span class="step-line"></span>
+        <span class="step-dot" id="step-dot-2"></span>
+        <span class="step-line"></span>
+        <span class="step-dot" id="step-dot-3"></span>
+      </div>
+
+      <!-- Step 1: Name -->
+      <div class="creation-step active" id="creation-step-1">
+        <h2 class="creation-title">Siapa namamu? 👋</h2>
+        <p class="creation-sub">Nama ini hanya untuk cerita kita — tidak disimpan secara permanen.</p>
+        <div class="name-input-wrap">
+          <input type="text" class="name-input" id="player-name-input" placeholder="Nama panggilanmu..." maxlength="20"
+            aria-label="Masukkan nama panggilanmu" autocomplete="off">
+          <span class="name-input-icon">✏️</span>
+        </div>
+        <button class="btn-primary creation-next-btn" id="step1-next" onclick="goToStep(2)">Selanjutnya →</button>
+      </div>
+
+      <!-- Step 2: Avatar -->
+      <div class="creation-step" id="creation-step-2">
+        <h2 class="creation-title">Pilih avatarmu ✨</h2>
+        <p class="creation-sub">Karakter yang akan menemanimu dalam perjalanan cerita</p>
+        <div class="avatar-grid" role="radiogroup" aria-label="Pilih avatar">
+          <button class="avatar-option" data-avatar="girl-happy" onclick="selectAvatar(this, 'girl-happy')"
+            aria-label="Avatar perempuan senang">
+            <img src="assets/img/mc_girl_happy.png" alt="Karakter perempuan dengan ekspresi senang">
+            <span class="avatar-label">Ceria</span>
+          </button>
+          <button class="avatar-option" data-avatar="girl-calm" onclick="selectAvatar(this, 'girl-calm')"
+            aria-label="Avatar perempuan tenang">
+            <img src="assets/img/mc_girl_calm.png" alt="Karakter perempuan dengan ekspresi tenang">
+            <span class="avatar-label">Tenang</span>
+          </button>
+          <button class="avatar-option" data-avatar="girl-confused" onclick="selectAvatar(this, 'girl-confused')"
+            aria-label="Avatar perempuan penasaran">
+            <img src="assets/img/mc_girl_confused1.png" alt="Karakter perempuan dengan ekspresi penasaran">
+            <span class="avatar-label">Penasaran</span>
+          </button>
+          <button class="avatar-option" data-avatar="rina" onclick="selectAvatar(this, 'rina')"
+            aria-label="Avatar Rina">
+            <img src="assets/img/rina_character.png" alt="Karakter Rina">
+            <span class="avatar-label">Rina</span>
+          </button>
+          <button class="avatar-option" data-avatar="dika" onclick="selectAvatar(this, 'dika')"
+            aria-label="Avatar Dika">
+            <img src="assets/img/dika_character.png" alt="Karakter Dika">
+            <span class="avatar-label">Dika</span>
+          </button>
+        </div>
+        <div class="creation-nav">
+          <button class="btn-secondary" onclick="goToStep(1)">← Kembali</button>
+          <button class="btn-primary" id="step2-next" onclick="goToStep(3)">Selanjutnya →</button>
+        </div>
+      </div>
+
+      <!-- Step 3: Theme -->
+      <div class="creation-step" id="creation-step-3">
+        <h2 class="creation-title">Pilih warna temamu 🎨</h2>
+        <p class="creation-sub">Personalisasi tampilan ceritamu sesuai selera</p>
+        <div class="theme-grid" role="radiogroup" aria-label="Pilih tema warna">
+          <button class="theme-option active" data-theme="purple" onclick="selectTheme(this, 'purple')"
+            aria-label="Tema ungu">
+            <div class="theme-swatch" style="background: linear-gradient(135deg, #6C63FF, #A29BFE);"></div>
+            <span>Ungu</span>
+          </button>
+          <button class="theme-option" data-theme="teal" onclick="selectTheme(this, 'teal')"
+            aria-label="Tema biru-hijau">
+            <div class="theme-swatch" style="background: linear-gradient(135deg, #00CEC9, #55EFC4);"></div>
+            <span>Tosca</span>
+          </button>
+          <button class="theme-option" data-theme="pink" onclick="selectTheme(this, 'pink')"
+            aria-label="Tema merah muda">
+            <div class="theme-swatch" style="background: linear-gradient(135deg, #E84393, #FD79A8);"></div>
+            <span>Pink</span>
+          </button>
+          <button class="theme-option" data-theme="gold" onclick="selectTheme(this, 'gold')" aria-label="Tema emas">
+            <div class="theme-swatch" style="background: linear-gradient(135deg, #FDCB6E, #FFD93D);"></div>
+            <span>Emas</span>
+          </button>
+          <button class="theme-option" data-theme="blue" onclick="selectTheme(this, 'blue')" aria-label="Tema biru">
+            <div class="theme-swatch" style="background: linear-gradient(135deg, #0984E3, #74B9FF);"></div>
+            <span>Biru</span>
+          </button>
+        </div>
+        <div class="creation-nav">
+          <button class="btn-secondary" onclick="goToStep(2)">← Kembali</button>
+          <button class="btn-primary" id="start-adventure-btn" onclick="finishCreation()">Mulai Petualangan! 🚀</button>
+        </div>
+      </div>
+    </div>
+  </div><!-- /character-creation -->
+
+
+  <!-- ===== GAME SCREEN ===== -->
+  <div id="game-screen" class="page">
+
+    <!-- HUD -->
+    <header class="game-hud" role="banner">
+      <div class="hud-progress" aria-label="Progres cerita">
+        <div class="progress-dots" id="progress-dots"></div>
+        <span class="progress-label" id="progress-label">Scene 1/8</span>
+      </div>
+      <h1 class="hud-title" id="hud-title">Jam Istirahat</h1>
+      <div class="hud-controls">
+        <button class="hud-btn" aria-label="Pengaturan" id="settings-btn" onclick="toggleSettings()">⚙️</button>
+        <button class="hud-btn" aria-label="Simpan dan keluar" id="save-exit-btn"
+          onclick="showScreen('landing-page')">🏠</button>
+      </div>
+    </header>
+
+    <!-- Background -->
+    <div class="game-bg" id="game-bg">
+      <img src="assets/img/bg_kantin_siang.png" alt="" class="game-bg-img" id="game-bg-img" aria-hidden="true">
+      <div class="vignette-overlay" id="vignette"></div>
+      <div class="ambient-overlay" id="ambient-overlay"></div>
+    </div>
+
+    <!-- Character Sprite -->
+    <div class="character-stage" id="character-stage">
+      <div class="char-sprite-container" id="char-sprite-container">
+        <img src="assets/img/mc_girl_confused.png" alt="Karakter utama" class="char-sprite" id="main-sprite">
+      </div>
+    </div>
+
+    <!-- Dialogue Box -->
+    <div class="dialogue-container" role="dialog" aria-live="polite" id="dialogue-box">
+      <div class="speaker-info" id="speaker-info">
+        <div class="speaker-avatar-wrap" id="speaker-avatar-wrap">
+          <img src="assets/img/mc_girl_confused.png" alt="" class="speaker-avatar" id="speaker-avatar"
+            aria-hidden="true">
+          <div class="avatar-emotion-ring" id="emotion-ring"></div>
+        </div>
+        <div class="dialogue-text-wrapper">
+          <span class="speaker-name" id="speaker-name">Narator</span>
+          <p class="dialogue-text" id="dialogue-content"></p>
+          <button class="skip-btn" id="skip-btn" aria-label="Lewati animasi teks" onclick="skipTypewriter()">
+            Lewati ▶▶
+          </button>
+        </div>
+      </div>
+      <div class="dialogue-bottom">
+        <button class="bisindo-toggle" id="bisindo-toggle" aria-label="Tampilkan bahasa isyarat"
+          onclick="toggleBisindo()">
+          🤟 BISINDO
+        </button>
+        <button class="next-btn" id="next-dialogue-btn" aria-label="Lanjut" onclick="advanceStory()"
+          style="display:none;">
+          Lanjut ▶
+        </button>
+      </div>
+    </div>
+
+    <!-- BISINDO Panel -->
+    <div class="bisindo-panel" id="bisindo-panel" hidden>
+      <div class="bisindo-content">
+        <div class="bisindo-placeholder">
+          <span class="bisindo-hand">🤟</span>
+          <p>Klip BISINDO akan ditampilkan di sini</p>
+        </div>
+      </div>
+      <button class="bisindo-close" aria-label="Tutup panel bahasa isyarat" onclick="toggleBisindo()">✕</button>
+    </div>
+
+    <!-- Choices Container -->
+    <div class="choices-container" id="choices-container" role="group" aria-label="Pilih tindakanmu"
+      style="display:none;">
+      <p class="choices-prompt" id="choices-prompt">Apa yang ingin kamu lakukan?</p>
+      <div class="choices-grid" id="choices-grid"></div>
+    </div>
+
+    <!-- Emotion Flash Overlay -->
+    <div class="emotion-flash" id="emotion-flash"></div>
+
+    <!-- Settings Panel -->
+    <div class="settings-panel" id="settings-panel" hidden>
+      <div class="settings-content">
+        <h3 class="settings-title">⚙️ Pengaturan</h3>
+        <div class="setting-row">
+          <label for="text-size-select">Ukuran teks:</label>
+          <select id="text-size-select" onchange="changeTextSize(this.value)">
+            <option value="normal">Normal</option>
+            <option value="large">Besar</option>
+            <option value="xlarge">Sangat Besar</option>
+          </select>
+        </div>
+        <div class="setting-row">
+          <label for="auto-advance-toggle">Lanjut otomatis:</label>
+          <input type="checkbox" id="auto-advance-toggle" onchange="toggleAutoAdvance(this.checked)">
+        </div>
+        <div class="setting-row">
+          <label for="bisindo-auto-toggle">BISINDO otomatis:</label>
+          <input type="checkbox" id="bisindo-auto-toggle">
+        </div>
+        <button class="btn-primary" onclick="toggleSettings()" style="width:100%;justify-content:center;margin-top:16px;">Tutup</button>
+      </div>
+    </div>
+
+  </div><!-- /game-screen -->
+
+
+  <!-- ===== REFLECTION / ENDING SCREEN ===== -->
+  <div id="reflection-screen" class="page">
+    <div class="reflection-bg">
+      <img src="assets/img/bg_sunset_school.png" alt="" class="reflection-bg-img" aria-hidden="true">
+      <div class="reflection-overlay"></div>
+    </div>
+    <div class="reflection-container">
+      <div class="reflection-card">
+        <div class="reflection-header">
+          <span class="reflection-icon">🌅</span>
+          <h2 class="reflection-title">Perjalananmu Hari Ini</h2>
+        </div>
+
+        <!-- Dominant Emotion -->
+        <div class="dominant-emotion" id="dominant-emotion-display">
+          <div class="emotion-badge-large" id="emotion-badge-lg">
+            <span class="emotion-emoji-lg" id="emotion-emoji-result">😕</span>
+          </div>
+          <p class="emotion-label-result" id="emotion-label-result">Keterasingan</p>
+        </div>
+
+        <!-- Insight -->
+        <div class="insight-box">
+          <p class="insight-text" id="insight-text">
+            Merasa tidak diikutsertakan itu wajar dan manusiawi. Yang terpenting adalah kamu mengenali perasaan itu.
+          </p>
+        </div>
+
+        <!-- Session Stats (NEW) -->
+        <div class="session-stats" id="session-stats">
+          <!-- Filled by JS -->
+        </div>
+
+        <!-- Emotion Breakdown (NEW) -->
+        <div class="emotion-breakdown-card">
+          <h3 class="breakdown-title">📊 Profil Emosimu</h3>
+          <div class="emotion-breakdown" id="emotion-breakdown">
+            <!-- Filled by JS -->
+          </div>
+        </div>
+
+        <!-- Coping Tip -->
+        <div class="coping-tip">
+          <h3 class="tip-title">💡 Tips untuk Kamu</h3>
+          <p class="tip-text" id="tip-text">Saat merasa terasing, coba tuliskan 1 hal yang kamu rasakan — itu langkah
+            pertama yang hebat!</p>
+        </div>
+
+        <!-- Emotion Wheel -->
+        <div class="emotion-wheel-wrap">
+          <img src="assets/img/emotion_wheel.png" alt="Roda emosi menampilkan perasaan dominanmu"
+            class="emotion-wheel-img">
+        </div>
+
+        <!-- Actions -->
+        <div class="reflection-actions">
+          <button class="btn-secondary" id="replay-btn" onclick="replayScenario()">🔄 Main Lagi</button>
+          <button class="btn-primary" id="scenarios-btn" onclick="showScreen('landing-page')">🗺 Skenario Lain</button>
+          <button class="btn-secondary" id="share-btn" onclick="shareToTeacher()">📤 Bagikan ke Guru</button>
+        </div>
+      </div>
+    </div>
+  </div><!-- /reflection-screen -->
+
+
+  <!-- ===== TEACHER DASHBOARD ===== -->
+  <div id="teacher-dashboard" class="page">
+    <div class="dashboard-bg"></div>
+    <nav class="dashboard-nav">
+      <button class="back-btn" onclick="showScreen('landing-page')">← Kembali</button>
+      <h2 class="dashboard-nav-title">📊 Dashboard Guru INA-C</h2>
+      <div class="dashboard-user">
+        <span class="user-badge">Guru</span>
+      </div>
+    </nav>
+
+    <div class="dashboard-content">
+      <!-- Metrics Row -->
+      <div class="metrics-row">
+        <div class="metric-card">
+          <div class="metric-icon">👥</div>
+          <div class="metric-num">28</div>
+          <div class="metric-label">Siswa Aktif</div>
+          <div class="metric-delta positive">+3 minggu ini</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon">📖</div>
+          <div class="metric-num">142</div>
+          <div class="metric-label">Skenario Selesai</div>
+          <div class="metric-delta positive">+18 kemarin</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon">💚</div>
+          <div class="metric-num">34%</div>
+          <div class="metric-label">Emosi Proaktif</div>
+          <div class="metric-delta positive">+5% bulan ini</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-icon">⏱</div>
+          <div class="metric-num">9.2</div>
+          <div class="metric-label">Avg Menit Bermain</div>
+          <div class="metric-delta neutral">menit/sesi</div>
+        </div>
+      </div>
+
+      <!-- Charts Row -->
+      <div class="charts-row">
+        <div class="chart-card">
+          <h3 class="chart-title">🎭 Distribusi Emosi Kelas</h3>
+          <div class="emotion-bars">
+            <div class="emotion-bar-row">
+              <span class="emotion-bar-label">😕 Keterasingan</span>
+              <div class="emotion-bar-track">
+                <div class="emotion-bar-fill" style="width: 45%; background: #FDCB6E;"></div>
+              </div>
+              <span class="emotion-bar-pct">45%</span>
+            </div>
+            <div class="emotion-bar-row">
+              <span class="emotion-bar-label">✨ Proaktif</span>
+              <div class="emotion-bar-track">
+                <div class="emotion-bar-fill" style="width: 34%; background: #55EFC4;"></div>
+              </div>
+              <span class="emotion-bar-pct">34%</span>
+            </div>
+            <div class="emotion-bar-row">
+              <span class="emotion-bar-label">😠 Konfrontatif</span>
+              <div class="emotion-bar-track">
+                <div class="emotion-bar-fill" style="width: 12%; background: #FF6B6B;"></div>
+              </div>
+              <span class="emotion-bar-pct">12%</span>
+            </div>
+            <div class="emotion-bar-row">
+              <span class="emotion-bar-label">🔍 Observasi</span>
+              <div class="emotion-bar-track">
+                <div class="emotion-bar-fill" style="width: 28%; background: #A29BFE;"></div>
+              </div>
+              <span class="emotion-bar-pct">28%</span>
+            </div>
+            <div class="emotion-bar-row">
+              <span class="emotion-bar-label">💕 Empati</span>
+              <div class="emotion-bar-track">
+                <div class="emotion-bar-fill" style="width: 38%; background: #FD79A8;"></div>
+              </div>
+              <span class="emotion-bar-pct">38%</span>
+            </div>
+            <div class="emotion-bar-row">
+              <span class="emotion-bar-label">🌿 Regulasi Diri</span>
+              <div class="emotion-bar-track">
+                <div class="emotion-bar-fill" style="width: 22%; background: #55EFC4;"></div>
+              </div>
+              <span class="emotion-bar-pct">22%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <h3 class="chart-title">📈 Tren Perkembangan (30 Hari)</h3>
+          <div class="trend-chart" id="trend-chart">
+            <div class="trend-svg-container">
+              <svg viewBox="0 0 300 120" class="trend-svg" aria-label="Grafik tren perkembangan">
+                <!-- Grid lines -->
+                <line x1="0" y1="30" x2="300" y2="30" stroke="rgba(255,255,255,0.1)" stroke-width="1" />
+                <line x1="0" y1="60" x2="300" y2="60" stroke="rgba(255,255,255,0.1)" stroke-width="1" />
+                <line x1="0" y1="90" x2="300" y2="90" stroke="rgba(255,255,255,0.1)" stroke-width="1" />
+                <!-- Proaktif line -->
+                <polyline points="0,90 50,80 100,70 150,60 200,50 250,40 300,30" fill="none" stroke="#55EFC4"
+                  stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                <!-- Withdrawal line -->
+                <polyline points="0,40 50,45 100,55 150,60 200,65 250,70 300,80" fill="none" stroke="#74B9FF"
+                  stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                <!-- Area fills -->
+                <polyline points="0,90 50,80 100,70 150,60 200,50 250,40 300,30 300,120 0,120"
+                  fill="rgba(85,239,196,0.1)" />
+              </svg>
+            </div>
+            <div class="trend-legend">
+              <span class="legend-item"><span class="legend-dot" style="background:#55EFC4;"></span>Proaktif</span>
+              <span class="legend-item"><span class="legend-dot" style="background:#74B9FF;"></span>Menarik Diri</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Students Table -->
+      <div class="students-card">
+        <div class="students-header">
+          <h3 class="chart-title">👨‍🎓 Aktivitas Siswa Terbaru</h3>
+          <button class="btn-secondary small-btn" onclick="exportReport()">📄 Export PDF</button>
+        </div>
+        <div class="students-table-wrap">
+          <table class="students-table" role="table">
+            <thead>
+              <tr>
+                <th scope="col">ID Siswa</th>
+                <th scope="col">Skenario Terakhir</th>
+                <th scope="col">Emosi Dominan</th>
+                <th scope="col">Tren</th>
+                <th scope="col">Waktu</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Siswa #041</td>
+                <td>Jam Istirahat</td>
+                <td><span class="emotion-pill" style="--ec:#55EFC4;">✨ Proaktif</span></td>
+                <td><span class="trend-badge improving">📈 Meningkat</span></td>
+                <td>8.2 mnt</td>
+              </tr>
+              <tr>
+                <td>Siswa #037</td>
+                <td>Pertengkaran</td>
+                <td><span class="emotion-pill" style="--ec:#FDCB6E;">🔍 Observasi</span></td>
+                <td><span class="trend-badge stable">➡️ Stabil</span></td>
+                <td>11.5 mnt</td>
+              </tr>
+              <tr>
+                <td>Siswa #029</td>
+                <td>Presentasi</td>
+                <td><span class="emotion-pill" style="--ec:#74B9FF;">🌧️ Menarik Diri</span></td>
+                <td><span class="trend-badge declining">📉 Perlu Perhatian</span></td>
+                <td>6.8 mnt</td>
+              </tr>
+              <tr>
+                <td>Siswa #055</td>
+                <td>Jam Istirahat</td>
+                <td><span class="emotion-pill" style="--ec:#FD79A8;">💕 Empati</span></td>
+                <td><span class="trend-badge improving">📈 Meningkat</span></td>
+                <td>9.1 mnt</td>
+              </tr>
+              <tr>
+                <td>Siswa #063</td>
+                <td>Presentasi</td>
+                <td><span class="emotion-pill" style="--ec:#6C63FF;">💬 Asertif</span></td>
+                <td><span class="trend-badge improving">📈 Meningkat</span></td>
+                <td>13.4 mnt</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div><!-- /teacher-dashboard -->
+
+
+  <script src="js/game.js"></script>
+</body>
+
+</html>
